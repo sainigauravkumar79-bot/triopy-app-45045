@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Represents a completed study session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "duration": { "type": "number" },
+        "timestamp": { "type": "object", "format": "timestamp" }
+      },
+      "required": ["userId", "subject", "duration", "timestamp"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Represents a daily journal entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "note": { "type": "string" },
+        "timestamp": { "type": "object", "format": "timestamp" }
+      },
+      "required": ["userId", "note", "timestamp"]
+    },
+    "UserStats": {
+      "title": "UserStats",
+      "description": "User's gamification stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "totalXP": { "type": "number" }
+      },
+      "required": ["userId", "totalXP"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Weekly goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "target": { "type": "number" }
+      },
+      "required": ["userId", "type", "target"]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "User's subscription status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "trialStartDate": { "type": "object", "format": "timestamp" },
+        "subscriptionType": { "type": "string" },
+        "subscriptionEndDate": { "type": "object", "format": "timestamp" }
+      },
+      "required": ["userId", "isPremium"]
+    },
+    "PaymentConfig": {
+      "title": "PaymentConfig",
+      "description": "Razorpay configuration.",
+      "type": "object",
+      "properties": {
+        "keyId": { "type": "string" },
+        "keySecret": { "type": "string" }
+      },
+      "required": ["keyId", "keySecret"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Represents a user daily habit.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "object", "format": "timestamp" },
+        "completedDates": { "type": "array" },
+        "streak": { "type": "number" }
+      },
+      "required": ["userId", "name", "category", "createdAt", "completedDates", "streak"]
+    },
+    "Hydration": {
+      "title": "Hydration",
+      "description": "Represents daily hydration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "glasses": { "type": "number" }
+      },
+      "required": ["userId", "date", "glasses"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": "StudySession",
+      "description": "User's study sessions."
+    },
+    "/users/{userId}/journalEntries/{entryId}": {
+      "schema": "JournalEntry",
+      "description": "User's journal entries."
+    },
+    "/users/{userId}/stats/main": {
+      "schema": "UserStats",
+      "description": "User's main stats document."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "Goal",
+      "description": "User's goals."
+    },
+    "/users/{userId}/subscription/status": {
+      "schema": "UserSubscription",
+      "description": "User's subscription information."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "User's daily study or fitness habits."
+    },
+    "/users/{userId}/hydration/{date}": {
+      "schema": "Hydration",
+      "description": "User's daily hydration tracker."
+    },
+    "/config/payment": {
+      "schema": "PaymentConfig",
+      "description": "Global payment configuration."
+    }
+  }
+}

@@ -10,14 +10,18 @@ export const SubscriptionManager: React.FC<{ children: React.ReactNode }> = ({ c
     if (!user) return;
 
     const initSubscription = async () => {
-      const subRef = doc(db, 'users', user.uid, 'subscription', 'status');
-      const snap = await getDoc(subRef);
-      if (!snap.exists()) {
-        await setDoc(subRef, {
-          isPremium: true,
-          trialStartDate: Timestamp.now(),
-          subscriptionType: 'trial'
-        });
+      try {
+        const subRef = doc(db, 'users', user.uid, 'subscription', 'status');
+        const snap = await getDoc(subRef);
+        if (!snap.exists()) {
+          await setDoc(subRef, {
+            isPremium: true,
+            trialStartDate: Timestamp.now(),
+            subscriptionType: 'trial'
+          });
+        }
+      } catch (error) {
+        console.error('Failed to initialize subscription', error);
       }
     };
     initSubscription();

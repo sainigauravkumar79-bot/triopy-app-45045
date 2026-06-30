@@ -21,7 +21,7 @@ function getAdminDb() {
           projectId: firebaseConfig.projectId,
         });
       }
-      firestoreDb = getFirestore();
+      firestoreDb = getFirestore(firebaseConfig.firestoreDatabaseId);
     } catch (error) {
       console.error("Failed to initialize Firebase Admin SDK:", error);
       throw error;

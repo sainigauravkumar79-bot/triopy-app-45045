@@ -26,10 +26,15 @@ export const SignUp: React.FC<SignUpProps> = ({ onBackToLogin }) => {
     setLoading(true);
     try {
         // Create user with a chosen password
-        await createUserWithEmailAndPassword(auth, email, password);
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
         
         // Save user profile to Firestore
-        await setDoc(doc(db, 'users', email), { name, age: ageNum, email });
+        await setDoc(doc(db, 'users', credential.user.uid), {
+          name,
+          age: ageNum,
+          email,
+          createdAt: new Date().toISOString(),
+        }, { merge: true });
         
         alert("Account created successfully. Please log in to continue.");
         onBackToLogin();
